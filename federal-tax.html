@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Applied Personal Finance Federal Income Tax Estimator</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--muted:#667085;--line:#d9dee7;--accent:#9b1c1c;--soft:#f8eeee}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:1180px;margin:auto;padding:22px}header{background:#fff;border-bottom:4px solid var(--accent);padding:20px}
+.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{margin:.3rem 0}.notice{margin-top:12px;padding:11px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;font-size:.9rem}
+.grid{display:grid;grid-template-columns:1.08fr .92fr;gap:18px;margin-top:18px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:1.18rem}.row{display:grid;grid-template-columns:1fr 175px;gap:12px;align-items:center;margin:8px 0}@media(max-width:540px){.row{grid-template-columns:1fr}}
+label{font-weight:700}.help,.small{font-size:.82rem;color:var(--muted);font-weight:400}
+input,select{width:100%;padding:10px;border:1px solid #bcc5d2;border-radius:9px;font-size:1rem;background:#fff}
+.money{position:relative}.money:before{content:"$";position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#667085}.money input{padding-left:25px}
+button{border:0;border-radius:9px;padding:11px 14px;font-weight:700;cursor:pointer}.primary{background:var(--accent);color:#fff}.secondary{background:#eef1f5}
+.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.hero{background:var(--soft);border:1px solid #e6c4c4;border-radius:11px;padding:13px;margin-bottom:10px}
+.big{font-size:1.6rem;font-weight:800;color:var(--accent)}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}@media(max-width:520px){.metrics{grid-template-columns:1fr}}
+.metric{border:1px solid var(--line);border-radius:9px;padding:10px}.k{font-size:.78rem;color:var(--muted)}.v{font-weight:800;font-size:1.08rem}
+table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{padding:7px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{background:#f8fafc}
+.calc{padding:6px 0;border-bottom:1px dashed #e4e7ec}.flow{font-size:.88rem;background:#f8fafc;padding:10px;border-radius:9px;margin-top:10px}
+  .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+  @media(max-width:760px){.intro-grid{grid-template-columns:1fr}}
+  .intro-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .intro-card h2{font-size:1.08rem;margin:0 0 8px}
+  .steps{margin:0;padding-left:1.25rem}.steps li{margin:.4rem 0}
+  .pill{display:inline-block;background:#f2f4f7;border:1px solid var(--line);border-radius:999px;padding:4px 8px;font-size:.78rem;font-weight:700;margin:2px 4px 2px 0}
+  .teaching-box{background:#f8fafc;border-left:4px solid var(--accent);padding:12px 14px;border-radius:8px;margin-top:10px}
+  .mode-toggle{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+  .mode-toggle label{font-weight:700;font-size:.92rem}
+  .bracket-editor{margin-top:10px}
+  .bracket-row{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px;align-items:center;margin:7px 0}
+  .bracket-row input{min-width:0}
+  .icon-btn{padding:9px 10px;background:#eef1f5;color:#344054}
+  .custom-note{font-size:.82rem;color:var(--muted);margin-top:8px}
+  .decision-box{margin-top:12px;padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid var(--line)}
+  .decision-box strong{color:var(--accent)}
+  .subgrid{display:grid;grid-template-columns:1fr 170px;gap:10px;align-items:center;margin:7px 0}
+  @media(max-width:540px){.subgrid{grid-template-columns:1fr}}
+
+/* Shared instructional content styles */
+.badge{display:inline-block;padding:2px 7px;border-radius:999px;background:#f3f4f6;font-size:.75rem;font-weight:700;color:#374151;margin-bottom:6px}
+.subtitle{color:var(--muted,#6b7280);margin:0}
+.help{font-weight:400;color:var(--muted,#6b7280);font-size:.86rem;margin-top:4px}
+details.edu-detail{margin-top:10px;border:1px solid var(--border,#d1d5db);border-radius:8px;padding:12px;background:#fff}
+details.edu-detail summary{cursor:pointer;font-weight:700;font-size:1rem}
+details.edu-detail .details-content{margin-top:12px}
+.edu-formula{background:var(--panel,#f8fafc);border-left:4px solid var(--accent,#b91c1c);padding:10px 12px;border-radius:8px;margin:10px 0;font-weight:700}
+.edu-note{background:var(--panel,#f8fafc);border-left:4px solid var(--accent,#b91c1c);padding:12px;border-radius:8px;margin:14px 0}
+.edu-source-list li{margin:.5rem 0}.edu-source-list a{color:#1d4ed8;overflow-wrap:anywhere}
+.edu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.edu-grid>div{border:1px solid var(--border,#d1d5db);border-radius:8px;padding:12px}
+@media(max-width:700px){.edu-grid{grid-template-columns:1fr}}
+
+</style>
+<meta name="description" content="This classroom estimator helps students follow the basic federal income-tax sequence from income to adjusted gross income, deductions, taxable income, tax brackets, credits, payments, and the resulting refund or amount due. It is designed for conceptual learning, not tax preparation.">
+<link rel="stylesheet" href="assets/apf-theme.css">
+
+<style>
+/* Federal tax compact horizontal layout */
+main.wrap{max-width:1280px}
+.grid{grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr)}
+.tax-input-card{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px 18px;
+}
+.tax-input-card>h2{grid-column:1/-1}
+.tax-input-card>.row{display:block;margin:0}
+.tax-input-card>.row label{display:block;margin-bottom:5px}
+.tax-input-card>#presetSetup{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px 18px;
+}
+.tax-input-card>#presetSetup .row{display:block;margin:0}
+.tax-input-card>#customSetup{grid-column:1/-1}
+.tax-input-card>.decision-box,
+.tax-input-card>#deductionDecisionBox,
+.tax-input-card>.btns{grid-column:1/-1}
+@media(max-width:820px){
+  .grid{grid-template-columns:1fr}
+  .tax-input-card,
+  .tax-input-card>#presetSetup{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="apf-brand-header"><div class="apf-brand-inner"><a href="index.html" aria-label="Applied Personal Finance calculator home"><img class="apf-brand-logo" src="assets/ttu-personal-finance-reverse.webp" alt="Texas Tech University Personal Finance"></a><div class="apf-brand-copy"><div class="apf-eyebrow">Texas Tech University</div><div class="apf-program">Applied Personal Finance</div><h1>Federal Income Tax Estimator</h1><p>Income • Adjustments • Deductions • Tax Brackets • Credits • Payments</p></div></div></header><a class="apf-back" href="index.html">← All Calculators</a><section class="apf-use"><strong>Use this calculator when:</strong> You want to practice the structure of a federal income-tax calculation and distinguish taxable income, tax liability, credits, withholding, and refund or balance due.</section><section class="apf-before" aria-label="Before you calculate"><div class="apf-before-title">Before you calculate</div><div class="apf-before-grid"><div><strong>Know the question.</strong><span>Be clear about what you are trying to find.</span></div><div><strong>Use the information you know.</strong><span>Enter the known values and assumptions. Do not guess at a missing value.</span></div><div><strong>Make sense of the result.</strong><span>After calculating, explain what the answer means and check whether it is reasonable.</span></div></div></section>
+<details class="apf-terms">
+<summary>Common Terms for This Calculator</summary>
+<p class="apf-term-intro">Use these plain-language definitions to help decide what each field is asking for.</p>
+<dl class="apf-term-grid">
+<div class="apf-term"><dt>Gross Income</dt><dd>Taxable income before adjustments or deductions are subtracted.</dd></div>
+<div class="apf-term"><dt>Adjusted Gross Income (AGI)</dt><dd>Gross income minus certain allowable adjustments to income.</dd></div>
+<div class="apf-term"><dt>Adjustment to Income</dt><dd>An eligible amount subtracted before AGI is calculated. These are sometimes called above-the-line adjustments.</dd></div>
+<div class="apf-term"><dt>Standard Deduction</dt><dd>A set deduction amount based mainly on filing status that reduces income subject to federal income tax.</dd></div>
+<div class="apf-term"><dt>Itemized Deductions</dt><dd>Specific allowable deductions that may be used instead of the standard deduction when appropriate.</dd></div>
+<div class="apf-term"><dt>Taxable Income</dt><dd>The amount left after allowable deductions. The federal tax brackets are applied to this amount.</dd></div>
+<div class="apf-term"><dt>Marginal Tax Rate</dt><dd>The rate applied to the next dollar of ordinary taxable income. It is not the rate applied to every dollar.</dd></div>
+<div class="apf-term"><dt>Tax Liability</dt><dd>The federal income tax calculated before subtracting taxes already paid and certain refundable amounts.</dd></div>
+<div class="apf-term"><dt>Tax Credit</dt><dd>An eligible amount that reduces tax more directly than a deduction. Different credits have different eligibility rules.</dd></div>
+<div class="apf-term"><dt>Withholding</dt><dd>Federal income tax already paid during the year through paychecks.</dd></div>
+<div class="apf-term"><dt>Refund / Balance Due</dt><dd>A refund means payments exceeded final tax liability. A balance due means final tax liability exceeded payments.</dd></div>
+<div class="apf-term"><dt>Filing Status</dt><dd>A taxpayer category such as Single, Married Filing Jointly, Married Filing Separately, or Head of Household that affects tax brackets and deductions.</dd></div>
+</dl>
+</details>
+
+<div class="notice edu-purpose">
+  <strong>Educational use only:</strong> This classroom estimator helps students follow the basic federal income-tax sequence from income to adjusted gross income, deductions, taxable income, tax brackets, credits, payments, and the resulting refund or amount due. It is designed for conceptual learning, not tax preparation. Students remain responsible for selecting appropriate inputs, assumptions, methods, and interpretations.
+</div>
+
+<main class="wrap">
+<section class="intro-grid" aria-label="Calculator guidance">
+  <div class="intro-card">
+    <h2>How to Use This Calculator</h2>
+    <ol class="steps">
+      <li>Select the <strong>tax year</strong> and <strong>filing status</strong>.</li>
+      <li>Enter the taxpayer's <strong>taxable income sources</strong>.</li>
+      <li>Enter allowable <strong>adjustments to income</strong> to calculate AGI.</li>
+      <li>Enter common <strong>itemized deductions</strong>. The calculator will compare the itemized total with the applicable <strong>standard deduction</strong> and show which is larger.</li>
+      <li>Enter applicable <strong>tax credits</strong>, withholding, and estimated payments.</li>
+      <li>Select <strong>Calculate</strong>, then review the calculation trail and tax-by-bracket table.</li>
+    </ol>
+    <p class="small">For class problems, enter only the information provided unless your instructor directs you otherwise.</p>
+  </div>
+  <div class="intro-card">
+    <h2>What This Calculator Helps You Practice</h2>
+    <span class="pill">Gross Income</span><span class="pill">AGI</span><span class="pill">Taxable Income</span>
+    <span class="pill">Marginal Tax Rate</span><span class="pill">Effective Tax Rate</span>
+    <span class="pill">Tax Credits</span><span class="pill">Refund or Tax Due</span>
+    <div class="teaching-box"><strong>Important:</strong> This tool is designed to show the process, not just the answer. Use the calculation trail to see where each number comes from.</div>
+  </div>
+</section>
+<div class="grid"><section>
+<div class="card tax-input-card"><h2>1. Tax Setup</h2>
+<div class="row"><label>Tax setup mode</label>
+<select id="taxMode">
+  <option value="preset">Use preset IRS tax rules</option>
+  <option value="custom">Enter custom tax brackets and deduction</option>
+</select></div>
+
+<div id="presetSetup">
+  <div class="row"><label>Tax year</label><select id="year"><option value="2027">2027</option><option value="2026" selected>2026</option><option value="2025">2025</option></select></div>
+  <div class="row"><label>Filing status</label><select id="status"><option value="single">Single</option><option value="mfj">Married Filing Jointly</option><option value="mfs">Married Filing Separately</option><option value="hoh">Head of Household</option></select></div>
+
+<div id="yearReference" class="decision-box" style="grid-column:1/-1">
+<strong>Tax-year reference:</strong>
+<span id="yearReferenceText">Select a preset tax year to review key figures used by this estimator.</span>
+</div>
+</div>
+
+<div id="customSetup" style="display:none">
+  <div class="row"><label>Custom standard deduction<span class="help">Enter the deduction amount provided by your instructor or case.</span></label>
+    <div class="money"><input id="customStandardDeduction" type="number" min="0" step="100"></div>
+  </div>
+  <div class="bracket-editor">
+    <label>Custom marginal tax brackets</label>
+    <div class="small">Enter the upper limit for each bracket and the marginal tax rate for that bracket. The last bracket can be marked as “No upper limit.”</div>
+    <div id="customBracketRows"></div>
+    <div class="btns">
+      <button type="button" class="secondary" id="addBracket">Add Tax Bracket</button>
+      <button type="button" class="secondary" id="loadSimpleBrackets">Load Simple Example</button>
+    </div>
+    <div class="custom-note">Example: 10% up to $50,000, then 20% above $50,000.</div>
+  </div>
+</div>
+</div>
+
+<div class="card tax-input-card"><h2>2. Income</h2>
+<div class="row"><label>Wages & salaries</label><div class="money"><input id="wages" type="number" min="0"></div></div>
+<div class="row"><label>Taxable interest</label><div class="money"><input id="interest" type="number" min="0"></div></div>
+<div class="row"><label>Ordinary taxable dividends <span class="help">Do not enter qualified dividends here.</span></label><div class="money"><input id="dividends" type="number" min="0"></div></div>
+<div class="row"><label>Other ordinary taxable income</label><div class="money"><input id="otherIncome" type="number" min="0"></div></div>
+</div>
+
+<div class="card tax-input-card"><h2>3. Adjustments to Income</h2>
+<p class="small">Enter deductible above-the-line adjustments only.</p>
+<div class="row"><label>Deductible traditional IRA contribution</label><div class="money"><input id="ira" type="number" min="0"></div></div>
+<div class="row"><label>Deductible HSA contribution</label><div class="money"><input id="hsa" type="number" min="0"></div></div>
+<div class="row"><label>Deductible student loan interest</label><div class="money"><input id="studentLoan" type="number" min="0"></div></div>
+<div class="row"><label>Other adjustments</label><div class="money"><input id="otherAdj" type="number" min="0"></div></div>
+</div>
+
+<div class="card tax-input-card"><h2>4. Standard or Itemized Deduction?</h2>
+<p class="small">Enter common itemized deductions below. The calculator will total them and compare the result with the applicable standard deduction.</p>
+
+<div class="row"><label id="stdLabel">2026 standard deduction</label><div id="std" style="text-align:right;font-weight:800"></div></div>
+
+<h3>Common Itemized Deductions</h3>
+<div class="subgrid"><label>Qualified home mortgage interest<span class="help">Enter the allowable deductible amount.</span></label><div class="money"><input id="mortgageInterest" type="number" min="0" step="100"></div></div>
+<div class="subgrid"><label>State and local taxes (SALT)<span class="help">Enter the allowable amount after any applicable limits.</span></label><div class="money"><input id="salt" type="number" min="0" step="100"></div></div>
+<div class="subgrid"><label>Charitable contributions<span class="help">Enter allowable deductible contributions.</span></label><div class="money"><input id="charity" type="number" min="0" step="100"></div></div>
+<div class="subgrid"><label>Medical & dental expenses paid<span class="help">The calculator deducts only the amount above 7.5% of AGI.</span></label><div class="money"><input id="medicalPaid" type="number" min="0" step="100"></div></div>
+<div class="subgrid"><label>Investment interest expense<span class="help">Enter the allowable deductible amount.</span></label><div class="money"><input id="investmentInterest" type="number" min="0" step="100"></div></div>
+<div class="subgrid"><label>Other allowable itemized deductions</label><div class="money"><input id="otherItemized" type="number" min="0" step="100"></div></div>
+
+<div class="decision-box">
+  <div><span class="small">Calculated itemized deductions</span><div class="v" id="itemizedTotal">$0</div></div>
+  <div style="margin-top:8px"><span class="small">Recommended deduction based on amounts entered</span><div class="v" id="deductionDecision">Standard deduction</div></div>
+  <div class="small" id="deductionDifference"></div>
+</div>
+
+<div class="row" style="margin-top:14px"><label>Deduction method used in estimate</label>
+<select id="deductionType">
+  <option value="auto">Use the larger deduction automatically</option>
+  <option value="standard">Force standard deduction</option>
+  <option value="itemized">Force itemized deductions</option>
+</select></div>
+
+<div class="row"><label>Deduction used</label><div id="deductionUsed" style="text-align:right;font-weight:800"></div></div>
+<p class="small" id="hint"></p>
+</div>
+
+<div class="card tax-input-card"><h2>5. Tax Credits & Taxes Already Paid</h2>
+<div class="row"><label>Nonrefundable tax credits <span class="help">Reduce tax liability, but not below $0 here.</span></label><div class="money"><input id="nonref" type="number" min="0"></div></div>
+<div class="row"><label>Refundable tax credits <span class="help">Treated as payments after liability is calculated.</span></label><div class="money"><input id="refundable" type="number" min="0"></div></div>
+<div class="row"><label>Federal income tax withheld</label><div class="money"><input id="withholding" type="number" min="0"></div></div>
+<div class="row"><label>Estimated tax payments</label><div class="money"><input id="estimated" type="number" min="0"></div></div>
+<div class="btns"><button class="primary" id="calc">Calculate</button><button class="secondary" id="example">Load Practice Example</button><button class="secondary" id="clear">Clear All</button></div>
+</div>
+</section>
+
+<aside>
+<div class="card" aria-live="polite"><h2>Estimated Result</h2>
+<div class="hero"><div class="small" id="resultLabel">Estimated additional federal income tax due</div><div class="big" id="resultValue">$0</div></div>
+<div class="metrics">
+<div class="metric"><div class="k">Gross Income</div><div class="v" id="gross">$0</div></div>
+<div class="metric"><div class="k">Adjusted Gross Income</div><div class="v" id="agi">$0</div></div>
+<div class="metric"><div class="k">Taxable Income</div><div class="v" id="taxable">$0</div></div>
+<div class="metric"><div class="k">Tax Before Credits</div><div class="v" id="precredit">$0</div></div>
+<div class="metric"><div class="k">Estimated Tax Liability</div><div class="v" id="liability">$0</div></div>
+<div class="metric"><div class="k">Payments + Refundable Credits</div><div class="v" id="payments">$0</div></div>
+<div class="metric"><div class="k">Marginal Tax Rate</div><div class="v" id="marginal">0%</div></div>
+<div class="metric"><div class="k">Effective Tax Rate</div><div class="v" id="effective">0%</div></div>
+</div>
+<div class="flow"><b>Calculation flow:</b><br>Gross Income → AGI → Taxable Income → Apply Tax Brackets → Subtract Nonrefundable Credits → Tax Liability → Compare with Payments</div>
+<h2 style="margin-top:18px">How Your Tax Was Calculated</h2><div id="trail"></div>
+<h2 style="margin-top:18px">Tax by Bracket</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Rate</th><th>Income in Bracket</th><th>Tax</th></tr></thead><tbody id="brackets"></tbody></table></div>
+</div>
+
+<div class="card"><h2>Important Limits</h2>
+<p class="small">This classroom estimator models ordinary federal income tax only. Itemized-deduction fields are simplified and generally expect the user to enter an allowable deductible amount after any applicable limits, except medical expenses, where the calculator applies the 7.5%-of-AGI threshold. It does not fully model qualified dividends or capital gains, self-employment tax, AMT, NIIT, QBI, dependent standard-deduction rules, age/blind additional deductions, credit phaseouts, special deductions, penalties, or every Form 1040 rule.</p>
+<p class="small"><b>Source:</b> IRS tax-year 2025, 2026, and 2027 guidance, including Revenue Procedures 2024-40, 2025-32, and 2026-35, and IRS Filing Status guidance.</p>
+</div>
+</aside></div>
+
+<section class="card">
+  <h2>Understanding the Calculation</h2>
+  <div class="flow"><b>Gross Income</b> → subtract adjustments → <b>AGI</b> → subtract standard or itemized deduction → <b>Taxable Income</b> → apply tax brackets → subtract credits → <b>Tax Liability</b></div>
+  <details><summary>Gross Income vs. AGI</summary><p class="small"><strong>Gross income</strong> is taxable income before adjustments. <strong>Adjusted Gross Income (AGI)</strong> is gross income reduced by allowable adjustments to income, sometimes called above-the-line deductions.</p></details>
+  <details><summary>Standard Deduction vs. Itemized Deductions</summary><p class="small">The standard deduction is a fixed amount based mainly on filing status. Itemized deductions are the total of qualifying deductible expenses, such as allowable mortgage interest, state and local taxes, charitable contributions, and certain medical expenses. The calculator compares the two and identifies the larger deduction.</p></details>
+  <details><summary>Marginal Tax Rate vs. Effective Tax Rate</summary><p class="small"><strong>Marginal tax rate</strong> is the rate on the next dollar of ordinary taxable income. <strong>Effective tax rate</strong> is estimated tax liability divided by taxable income.</p></details>
+  <details><summary>Tax Credits vs. Tax Deductions</summary><p class="small">A <strong>deduction</strong> reduces income subject to tax. A <strong>credit</strong> reduces tax liability directly. Nonrefundable credits cannot reduce income tax below $0 in this simplified estimator; refundable credits are treated as payments.</p></details>
+  <details><summary>Refund vs. Additional Tax Due</summary><p class="small">A refund occurs when withholding, estimated payments, and refundable credits exceed tax liability. Additional tax is due when liability exceeds those payments. A refund does not mean the taxpayer had no tax liability.</p></details>
+
+  <details>
+    <summary>What is the difference between filing statuses?</summary>
+    <p class="small"><strong>Filing status</strong> affects the standard deduction, tax brackets, filing requirements, and eligibility for some deductions and credits. It is generally based on your marital and household situation at the end of the tax year.</p>
+    <p class="small"><strong>Single:</strong> Generally used if you are unmarried, divorced, or legally separated at the end of the year and do not qualify for another status such as Head of Household.</p>
+    <p class="small"><strong>Married Filing Jointly (MFJ):</strong> Married spouses file one return reporting their combined income, deductions, and credits. For many married couples, this status produces a lower combined federal income tax than filing separately.</p>
+    <p class="small"><strong>Married Filing Separately (MFS):</strong> Married spouses file separate returns. Each spouse reports their own income, deductions, and credits, subject to special rules. Filing separately can limit or eliminate eligibility for some tax benefits.</p>
+    <p class="small"><strong>Head of Household (HOH):</strong> Generally available to an unmarried taxpayer, or certain taxpayers considered unmarried, who paid more than half the cost of maintaining a home for a qualifying person. It typically provides a larger standard deduction and wider tax brackets than Single status.</p>
+    <p class="small"><strong>Qualifying Surviving Spouse:</strong> May be available for up to two years after the year a spouse dies if the taxpayer has a qualifying dependent child and meets the other requirements. This calculator does not currently model this filing status.</p>
+    <div class="teaching-box"><strong>Why this matters:</strong> Two taxpayers with the same income can owe different amounts of federal income tax if their filing statuses are different because the standard deduction and tax-bracket thresholds can differ.</div>
+  </details>
+</section>
+
+<section class="card">
+  <h2>Suggested Classroom Workflow</h2>
+  <p class="small">Students should first identify the correct inputs and, when assigned, complete the calculation manually. Then use this calculator to verify the setup, inspect the bracket-by-bracket calculation, and interpret the result.</p>
+  <div class="teaching-box"><strong>Recommended sequence:</strong> Identify → Set Up → Calculate → Verify → Interpret</div>
+</section>
+
+<section class="card">
+  <h2>About This Tool</h2>
+  <p class="small">This calculator is an individually developed instructional resource and is not an official Texas Tech University product. It is not affiliated with, endorsed by, operated by, or maintained by Texas Tech University.</p>
+  <p class="small">The calculator runs locally in your browser after the page loads. No tax information entered into the calculator is intentionally stored by the calculator itself.</p>
+</section>
+
+<section class="card instructional-content">
+  <h2>Learning Support &amp; Methodology</h2>
+  <p class="small">Use these sections to understand the concepts behind the calculation, not just the numerical result.</p>
+  
+  <details class="edu-detail"><summary>Understanding the Financial Concepts</summary><div class="details-content"><div class="edu-grid"><div><strong>Marginal rate</strong><p>The marginal rate applies to the next dollar of ordinary taxable income. It is not the rate applied to all income.</p></div><div><strong>Withholding</strong><p>Withholding is a prepayment of tax. It affects the refund or amount due but is not itself a deduction from taxable income.</p></div></div></div></details>
+  <details class="edu-detail"><summary>Calculation Method &amp; Assumptions</summary><div class="details-content"><p>The estimator models ordinary federal income tax using the selected tax-year bracket and standard-deduction data embedded in the tool. It follows the sequence:</p><div class="edu-formula">Gross income → adjustments → AGI → deduction → taxable income → bracket tax → credits → payments/refund or amount due</div><p>The estimator is deliberately simplified and does not implement every Form 1040 rule or determine eligibility for every deduction or credit.</p></div></details>
+  <details class="edu-detail"><summary>Common Mistakes to Avoid</summary><div class="details-content"><ul><li>Applying the highest marginal rate to all taxable income.</li><li>Confusing a deduction with a tax credit.</li><li>Treating withholding as the same thing as tax liability.</li><li>Using the estimator as a substitute for current IRS forms, instructions, or professional advice.</li></ul></div></details>
+  <details class="edu-detail"><summary>Sources &amp; Methodology</summary><div class="details-content"><p>This calculator combines standard financial mathematics with the instructional structure used in Applied Personal Finance coursework. Sources provide conceptual definitions and consumer guidance; example-specific assumptions are illustrative and can be replaced with values from the course, scenario, or real-world source being studied.</p><ul class="edu-source-list"><li><a href="https://www.irs.gov/" target="_blank" rel="noopener noreferrer">Internal Revenue Service, federal income tax information and forms</a></li><li><a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" target="_blank" rel="noopener noreferrer">Internal Revenue Service, tax-year 2027 inflation adjustments</a></li><li><a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener noreferrer">IRS Revenue Procedure 2026-35, 2027 tax brackets and inflation-adjusted amounts</a></li><li><strong>Practice examples:</strong> Illustrative values may be used to demonstrate the calculation workflow.</li></ul><p class="small">Source pages can change over time. For real-world decisions, use current product disclosures and authoritative guidance.</p></div></details>
+  <details class="edu-detail"><summary>Important Disclosures &amp; Limitations</summary><div class="details-content"><ul><li><strong>Instructional tool:</strong> This calculator is designed for learning and course activities. It is not individualized financial, investment, tax, legal, lending, or insurance advice.</li><li><strong>Assumptions matter:</strong> Results depend on the values, timing, formulas, and assumptions entered. Real products and circumstances may use different rules.</li><li><strong>Verify important decisions:</strong> For real-world decisions, confirm calculations and terms using official disclosures, authoritative sources, or an appropriately qualified professional.</li><li><strong>Privacy:</strong> Calculations are performed locally in the browser. The page does not require an account and does not intentionally save or transmit the financial values entered. Do not enter sensitive personal information.</li><li><strong>Course directions control:</strong> When an instructor specifies a particular method, assumption, or rounding convention, follow the course instructions.</li></ul></div></details>
+</section>
+
+<footer class="apf-footer">
+<p><strong>Texas Tech University | Applied Personal Finance</strong></p>
+<p>Developed for instructional use in Applied Personal Finance education. Calculations occur locally in your browser and are not intentionally stored or transmitted.</p>
+<p>Educational use only. Results depend on the assumptions entered and do not constitute individualized financial, tax, legal, investment, lending, or insurance advice.</p>
+<p class="apf-independent"><strong>Independent instructional resource:</strong> This calculator is an individually developed instructional resource and is not an official Texas Tech University product. It is not affiliated with, endorsed by, operated by, or maintained by Texas Tech University.</p>
+<p><a href="index.html">Back to Applied Personal Finance Calculators</a></p>
+</footer>
+</main>
+
+<script>
+const DATA={
+2025:{
+standard:{single:15750,mfj:31500,mfs:15750,hoh:23625},
+brackets:{
+single:[[11925,.10],[48475,.12],[103350,.22],[197300,.24],[250525,.32],[626350,.35],[Infinity,.37]],
+mfj:[[23850,.10],[96950,.12],[206700,.22],[394600,.24],[501050,.32],[751600,.35],[Infinity,.37]],
+mfs:[[11925,.10],[48475,.12],[103350,.22],[197300,.24],[250525,.32],[375800,.35],[Infinity,.37]],
+hoh:[[17000,.10],[64850,.12],[103350,.22],[197300,.24],[250500,.32],[626350,.35],[Infinity,.37]]
+}},
+2027:{
+standard:{single:16600,mfj:33200,mfs:16600,hoh:24925},
+brackets:{
+single:[[12800,.10],[52025,.12],[109125,.22],[208325,.24],[264550,.32],[661375,.35],[Infinity,.37]],
+mfj:[[25600,.10],[104050,.12],[218250,.22],[416650,.24],[529100,.32],[793650,.35],[Infinity,.37]],
+mfs:[[12800,.10],[52025,.12],[109125,.22],[208325,.24],[264550,.32],[396825,.35],[Infinity,.37]],
+hoh:[[18250,.10],[69650,.12],[109100,.22],[208300,.24],[264550,.32],[661350,.35],[Infinity,.37]]
+}},
+2026:{
+standard:{single:16100,mfj:32200,mfs:16100,hoh:24150},
+brackets:{
+single:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]],
+mfj:[[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[Infinity,.37]],
+mfs:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[384350,.35],[Infinity,.37]],
+hoh:[[17700,.10],[67450,.12],[105700,.22],[201750,.24],[256200,.32],[640600,.35],[Infinity,.37]]
+}}
+};
+
+const $=id=>document.getElementById(id);
+const num=id=>Math.max(0,Number($(id)?.value)||0);
+const fmt=x=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(x);
+const pct=x=>(x*100).toFixed(1).replace(".0","")+"%";
+
+let customBrackets=[{upper:null,rate:null}];
+
+function renderCustomBrackets(){
+ const host=$("customBracketRows"); host.innerHTML="";
+ customBrackets.forEach((b,i)=>{
+  const row=document.createElement("div"); row.className="bracket-row";
+  row.innerHTML=`<div><label class="small">${i===customBrackets.length-1?"Upper limit (blank = no upper limit)":"Upper limit"}</label><input type="number" min="0" step="100" data-upper="${i}"":b.upper}" placeholder="${i===customBrackets.length-1?"No upper limit":"e.g., 50000"}"></div>
+  <div><label class="small">Tax rate (%)</label><input type="number" min="0" max="100" step="0.1" data-rate="${i}"></div>
+  <button type="button" class="icon-btn" data-remove="${i}" aria-label="Remove bracket">×</button>`;
+  host.appendChild(row);
+ });
+ host.querySelectorAll("[data-upper]").forEach(el=>el.addEventListener("input",e=>{const i=+e.target.dataset.upper;customBrackets[i].upper=e.target.value===""?null:Math.max(0,+e.target.value||0);calculate()}));
+ host.querySelectorAll("[data-rate]").forEach(el=>el.addEventListener("input",e=>{customBrackets[+e.target.dataset.rate].rate=Math.max(0,+e.target.value||0);calculate()}));
+ host.querySelectorAll("[data-remove]").forEach(el=>el.addEventListener("click",e=>{if(customBrackets.length>1){customBrackets.splice(+e.currentTarget.dataset.remove,1);renderCustomBrackets();calculate()}}));
+}
+function getCustomBracketArray(){
+ const rows=customBrackets.map(b=>({upper:b.upper===null?Infinity:+b.upper,rate:+b.rate/100})).sort((a,b)=>a.upper-b.upper);
+ if(rows.length&&Number.isFinite(rows[rows.length-1].upper))rows.push({upper:Infinity,rate:rows[rows.length-1].rate});
+ return rows.map(r=>[r.upper,r.rate]);
+}
+function bracketTax(taxable,arr){
+ let prev=0,total=0,marg=0,rows=[];
+ for(const [upper,rate] of arr){if(taxable<=prev)break;const amt=Math.min(taxable,upper)-prev,tax=amt*rate;rows.push([rate,amt,tax]);total+=tax;marg=rate;prev=upper;if(taxable<=upper)break}
+ return{total,marg,rows};
+}
+function updateYearReference(){
+ const y=$("year").value, status=$("status").value, d=DATA[y];
+ if(!d) return;
+ const labels={single:"Single",mfj:"Married Filing Jointly",mfs:"Married Filing Separately",hoh:"Head of Household"};
+ let extra="";
+ if(y==="2027"){
+   extra=" For 2027, these figures generally apply to returns filed in 2028. The IRS also announced a maximum Child Tax Credit of $2,300, with up to $1,800 potentially refundable, and the personal exemption remains $0. This simplified estimator does not determine credit eligibility, so any eligible credit must be entered manually.";
+ }
+ $("yearReferenceText").textContent=`${y} ${labels[status]} standard deduction: ${fmt(d.standard[status])}. The calculator uses the ${y} ordinary-income tax brackets for this filing status.${extra}`;
+}
+function updateModeUI(){
+ const custom=$("taxMode").value==="custom";
+ $("presetSetup").style.display=custom?"none":"block";
+ $("customSetup").style.display=custom?"block":"none";
+ $("stdLabel").textContent=custom?"Custom standard deduction":`${$("year").value} standard deduction`;
+ updateYearReference();
+ calculate();
+}
+function calculate(){
+ const custom=$("taxMode").value==="custom",status=$("status").value,year=$("year").value,d=DATA[year];
+ const gross=num("wages")+num("interest")+num("dividends")+num("otherIncome");
+ const adj=num("ira")+num("hsa")+num("studentLoan")+num("otherAdj");
+ const agi=Math.max(0,gross-adj);
+ const std=custom?num("customStandardDeduction"):d.standard[status];
+
+ // Itemized deductions
+ const medFloor=agi*.075;
+ const deductibleMedical=Math.max(0,num("medicalPaid")-medFloor);
+ const itemized=num("mortgageInterest")+num("salt")+num("charity")+deductibleMedical+num("investmentInterest")+num("otherItemized");
+
+ const method=$("deductionType").value;
+ let ded, methodLabel;
+ if(method==="auto"){
+   if(itemized>std){ded=itemized;methodLabel="Itemized deductions";}
+   else{ded=std;methodLabel=custom?"Custom standard deduction":"Standard deduction";}
+ }else if(method==="itemized"){
+   ded=itemized;methodLabel="Itemized deductions";
+ }else{
+   ded=std;methodLabel=custom?"Custom standard deduction":"Standard deduction";
+ }
+
+ const taxable=Math.max(0,agi-ded);
+ const bracketArray=custom?getCustomBracketArray():d.brackets[status];
+ const bt=bracketTax(taxable,bracketArray),nonref=num("nonref"),liab=Math.max(0,bt.total-nonref);
+ const payments=num("withholding")+num("estimated")+num("refundable"),diff=payments-liab,eff=taxable?liab/taxable:0;
+
+ $("std").textContent=fmt(std);
+ $("itemizedTotal").textContent=fmt(itemized);
+ $("deductionUsed").textContent=fmt(ded);
+
+ if(itemized>std){
+   $("deductionDecision").textContent="Itemized deductions";
+   $("deductionDifference").textContent=`Itemizing is ${fmt(itemized-std)} larger than the standard deduction based on the amounts entered.`;
+ }else if(std>itemized){
+   $("deductionDecision").textContent=custom?"Custom standard deduction":"Standard deduction";
+   $("deductionDifference").textContent=`The standard deduction is ${fmt(std-itemized)} larger than calculated itemized deductions.`;
+ }else{
+   $("deductionDecision").textContent="Same amount";
+   $("deductionDifference").textContent="The standard deduction and itemized deductions are equal.";
+ }
+
+ $("gross").textContent=fmt(gross);$("agi").textContent=fmt(agi);$("taxable").textContent=fmt(taxable);
+ $("precredit").textContent=fmt(bt.total);$("liability").textContent=fmt(liab);$("payments").textContent=fmt(payments);
+ $("marginal").textContent=taxable?pct(bt.marg):"0%";$("effective").textContent=pct(eff);
+ $("resultLabel").textContent=diff>=0?"Estimated federal tax refund":"Estimated additional federal income tax due";
+ $("resultValue").textContent=fmt(Math.abs(diff));
+
+ if(method==="auto") $("hint").textContent=`The calculator automatically used ${methodLabel.toLowerCase()} because it is the larger deduction.`;
+ else if(method==="itemized" && itemized<std) $("hint").textContent="You forced itemized deductions even though the standard deduction is larger.";
+ else if(method==="standard" && itemized>std) $("hint").textContent="You forced the standard deduction even though itemized deductions are larger.";
+ else $("hint").textContent=`The selected deduction method is ${methodLabel.toLowerCase()}.`;
+
+ $("trail").innerHTML=`
+ <div class="calc">Gross income: ${fmt(gross)}</div>
+ <div class="calc">− Adjustments: ${fmt(adj)}</div>
+ <div class="calc"><b>= AGI: ${fmt(agi)}</b></div>
+ <div class="calc">Standard deduction available: ${fmt(std)}</div>
+ <div class="calc">Calculated itemized deductions: ${fmt(itemized)}</div>
+ <div class="calc small">Medical expenses paid: ${fmt(num("medicalPaid"))} − 7.5% of AGI (${fmt(medFloor)}) = ${fmt(deductibleMedical)} deductible medical expense</div>
+ <div class="calc"><b>Deduction used (${methodLabel}): ${fmt(ded)}</b></div>
+ <div class="calc"><b>= Taxable income: ${fmt(taxable)}</b></div>
+ <div class="calc">Tax from marginal brackets: ${fmt(bt.total)}</div>
+ <div class="calc">− Nonrefundable credits used: ${fmt(Math.min(nonref,bt.total))}</div>
+ <div class="calc"><b>= Estimated tax liability: ${fmt(liab)}</b></div>
+ <div class="calc">Payments + refundable credits: ${fmt(payments)}</div>
+ <div class="calc"><b>${diff>=0?"= Estimated refund":"= Additional tax due"}: ${fmt(Math.abs(diff))}</b></div>`;
+
+ $("brackets").innerHTML=bt.rows.length?bt.rows.map(r=>`<tr><td>${pct(r[0])}</td><td>${fmt(r[1])}</td><td>${fmt(r[2])}</td></tr>`).join(""):`<tr><td colspan="3">No taxable income</td></tr>`;
+}
+function loadJordan(){
+ $("taxMode").value="preset";$("year").value="2026";$("status").value="single";
+ const v={wages:99400,interest:600,dividends:0,otherIncome:0,ira:0,hsa:0,studentLoan:0,otherAdj:0,mortgageInterest:0,salt:0,charity:0,medicalPaid:0,investmentInterest:0,otherItemized:0,nonref:0,refundable:0,withholding:12500,estimated:0,customStandardDeduction:0};
+ for(const k in v) if($(k)) $(k).value=v[k];
+ $("deductionType").value="auto";updateModeUI();
+}
+function clearAll(){
+ ["wages","interest","dividends","otherIncome","ira","hsa","studentLoan","otherAdj","mortgageInterest","salt","charity","medicalPaid","investmentInterest","otherItemized","nonref","refundable","withholding","estimated","customStandardDeduction"].forEach(k=>{if($(k))$(k).value=""});
+ $("deductionType").value="auto";calculate();
+}
+
+$("calc").addEventListener("click",calculate);
+$("example").addEventListener("click",loadJordan);
+$("clear").addEventListener("click",clearAll);
+$("year").addEventListener("change",updateModeUI);
+$("status").addEventListener("change",()=>{updateYearReference();calculate()});
+$("deductionType").addEventListener("change",calculate);
+$("taxMode").addEventListener("change",updateModeUI);
+$("customStandardDeduction").addEventListener("input",calculate);
+["mortgageInterest","salt","charity","medicalPaid","investmentInterest","otherItemized"].forEach(id=>$(id).addEventListener("input",calculate));
+$("addBracket").addEventListener("click",()=>{customBrackets.splice(customBrackets.length-1,0,{upper:null,rate:0});renderCustomBrackets();calculate()});
+$("loadSimpleBrackets").addEventListener("click",()=>{customBrackets=[{upper:50000,rate:10},{upper:null,rate:20}];$("customStandardDeduction").value=0;renderCustomBrackets();calculate()});
+
+renderCustomBrackets();updateModeUI();
+</script>
+<script src="assets/apf-common.js"></script>
+</body></html>

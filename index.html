@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Texas Tech Applied Personal Finance Calculators</title>
+<link rel="stylesheet" href="assets/apf-theme.css">
+<style>
+body{background:#f4f4f4}
+.nav-hero{
+  background:#000;
+  color:#fff;
+  border-bottom:5px solid var(--ttu-scarlet);
+}
+.nav-hero-inner{
+  max-width:1180px;
+  margin:0 auto;
+  padding:24px 24px 28px;
+  display:grid;
+  grid-template-columns:auto 1fr;
+  align-items:center;
+  gap:24px;
+}
+.nav-hero img{
+  width:250px;
+  max-width:100%;
+  height:auto;
+}
+.nav-kicker{
+  font-size:.82rem;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#ddd;
+  margin-bottom:6px;
+}
+.nav-hero h1{
+  margin:0 0 6px;
+  color:#fff;
+  font-size:clamp(2rem,4vw,3.2rem);
+  line-height:1.05;
+}
+.nav-hero p{
+  margin:0;
+  color:#e6e6e6;
+  max-width:760px;
+  font-size:1.05rem;
+}
+.nav-wrap{
+  max-width:1180px;
+  margin:0 auto;
+  padding:26px 24px 44px;
+}
+.nav-intro{
+  background:#fff;
+  border:1px solid var(--apf-border);
+  border-radius:12px;
+  padding:20px 22px;
+  margin-bottom:22px;
+}
+.nav-intro h2{margin-top:0}
+.nav-help{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin-top:14px;
+}
+.nav-help div{
+  background:#fafafa;
+  border:1px solid #ddd;
+  border-radius:10px;
+  padding:14px;
+}
+.nav-help strong{display:block;margin-bottom:4px}
+.quick-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:20px 0 26px;
+}
+.quick-links a{
+  display:inline-block;
+  background:#fff;
+  border:1px solid #bbb;
+  border-radius:999px;
+  padding:9px 14px;
+  color:#111;
+  text-decoration:none;
+  font-weight:700;
+}
+.quick-links a:hover,.quick-links a:focus{
+  border-color:#000;
+  box-shadow:0 0 0 2px rgba(0,0,0,.08);
+}
+.topic-section{
+  margin:28px 0 34px;
+}
+.topic-heading{
+  margin-bottom:12px;
+}
+.topic-heading h2{
+  margin:0 0 5px;
+  font-size:1.5rem;
+}
+.topic-heading p{
+  margin:0;
+  color:#666;
+  max-width:760px;
+  line-height:1.45;
+}
+.calc-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.calc-card{
+  background:#fff;
+  border:1px solid var(--apf-border);
+  border-radius:12px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  min-height:190px;
+}
+.calc-card:hover{
+  box-shadow:0 4px 16px rgba(0,0,0,.08);
+}
+.calc-label{
+  color:var(--ttu-scarlet);
+  font-size:.78rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  font-weight:800;
+  margin-bottom:6px;
+}
+.calc-card h3{
+  margin:0 0 8px;
+  font-size:1.22rem;
+}
+.calc-card p{
+  color:#555;
+  margin:0 0 12px;
+  line-height:1.5;
+}
+.calc-card .best-for{
+  font-size:.92rem;
+  background:#f7f7f7;
+  border-left:3px solid #bbb;
+  padding:9px 10px;
+  margin-top:auto;
+  margin-bottom:14px;
+}
+.calc-card a{
+  align-self:flex-start;
+  background:var(--ttu-scarlet);
+  color:#fff;
+  text-decoration:none;
+  font-weight:800;
+  padding:10px 14px;
+  border-radius:7px;
+}
+.calc-card a:hover,.calc-card a:focus{filter:brightness(.9)}
+.course-guide{
+  background:#fff;
+  border:1px solid var(--apf-border);
+  border-radius:12px;
+  padding:20px 22px;
+  margin-top:32px;
+}
+.course-guide h2{margin-top:0}
+.course-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+}
+.course-grid div{
+  background:#f8f8f8;
+  border:1px solid #ddd;
+  border-radius:8px;
+  padding:12px;
+}
+.course-grid strong{display:block;margin-bottom:5px}
+.nav-footer{
+  background:#000;
+  color:#ddd;
+  border-top:4px solid var(--ttu-scarlet);
+}
+.nav-footer-inner{
+  max-width:1180px;
+  margin:0 auto;
+  padding:20px 24px;
+}
+.nav-footer a{color:#fff}
+@media(max-width:800px){
+  .nav-hero-inner{grid-template-columns:1fr}
+  .nav-hero img{width:220px}
+  .nav-help,.calc-grid,.course-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="nav-hero">
+  <div class="nav-hero-inner">
+    <img src="assets/ttu-personal-finance-reverse.webp" alt="Texas Tech University Personal Finance">
+    <div>
+      <div class="nav-kicker">Applied Personal Finance</div>
+      <h1>Financial Calculators</h1>
+      <p>Choose the financial question you are working on. Each calculator explains the inputs, performs the calculation, and helps you interpret the result.</p>
+    </div>
+  </div>
+</header>
+
+<main class="nav-wrap">
+
+<section class="nav-intro">
+  <h2>Start with the question you are trying to answer</h2>
+  <p>You do not need to know the name of the calculator first. Use the topic areas below to find the tool that best matches your financial question.</p>
+  <div class="nav-help">
+    <div><strong>Working with money over time?</strong> Use the Time Value of Money calculator.</div>
+    <div><strong>Comparing a financial decision?</strong> Look under Credit &amp; Borrowing, Insurance, Education, or Retirement.</div>
+    <div><strong>Organizing your current finances?</strong> Use Financial Statements &amp; Ratios or the Federal Income Tax Estimator.</div>
+  </div>
+</section>
+
+<nav class="quick-links" aria-label="Jump to calculator topic">
+  <a href="#money-over-time">Money Over Time</a>
+  <a href="#financial-position">Financial Position</a>
+  <a href="#credit-borrowing">Credit &amp; Borrowing</a>
+  <a href="#education-retirement">Education &amp; Retirement</a>
+  <a href="#insurance">Insurance</a>
+  <a href="#taxes">Taxes</a>
+</nav>
+
+<section id="money-over-time" class="topic-section">
+  <div class="topic-heading">
+    <h2>Money Over Time</h2>
+    <p>Use these tools when interest, investment growth, payments, or time affect the value of money.</p>
+  </div>
+  <div class="calc-grid">
+    <article class="calc-card">
+      <div class="calc-label">Saving · Investing · Loans · Annuities</div>
+      <h3>Time Value of Money Calculator</h3>
+      <p>Solve for present value, future value, payment, interest rate, or time.</p>
+      <div class="best-for"><strong>Best for:</strong> problems involving PV, FV, PMT, RATE, NPER, or repeated cash flows.</div>
+      <a href="tvm.html">Open TVM Calculator</a>
+    </article>
+  </div>
+</section>
+
+<section id="financial-position" class="topic-section">
+  <div class="topic-heading">
+    <h2>Cash Flow &amp; Financial Position</h2>
+    <p>Use these tools to understand where money is coming from, where it is going, and what a household owns and owes.</p>
+  </div>
+  <div class="calc-grid">
+    <article class="calc-card">
+      <div class="calc-label">Cash Flow · Net Worth · Ratios</div>
+      <h3>Financial Statements &amp; Ratios</h3>
+      <p>Organize income, expenses, assets, liabilities, net worth, and common personal financial ratios.</p>
+      <div class="best-for"><strong>Best for:</strong> building a cash-flow statement, net-worth statement, or evaluating financial ratios.</div>
+      <a href="financial-statements.html">Open Financial Statements Calculator</a>
+    </article>
+  </div>
+</section>
+
+<section id="credit-borrowing" class="topic-section">
+  <div class="topic-heading">
+    <h2>Credit &amp; Borrowing</h2>
+    <p>Use these tools to understand repayment, loan structure, borrowing cost, and competing financing options.</p>
+  </div>
+  <div class="calc-grid">
+    <article class="calc-card">
+      <div class="calc-label">Credit Cards</div>
+      <h3>Credit Card Payoff Calculator</h3>
+      <p>Estimate payoff time or determine the monthly payment needed to meet a payoff goal.</p>
+      <div class="best-for"><strong>Best for:</strong> questions involving balance, APR, monthly payment, payoff time, and interest cost.</div>
+      <a href="credit-card-payoff.html">Open Credit Card Calculator</a>
+    </article>
+
+    <article class="calc-card">
+      <div class="calc-label">Auto · Mortgage · Other Loans</div>
+      <h3>Borrowing Decision Calculator</h3>
+      <p>Compare loan options using amount financed, payment, interest, fees, term, and total cost.</p>
+      <div class="best-for"><strong>Best for:</strong> comparing two or more borrowing choices rather than looking only at the monthly payment.</div>
+      <a href="borrowing.html">Open Borrowing Calculator</a>
+    </article>
+  </div>
+</section>
+
+<section id="education-retirement" class="topic-section">
+  <div class="topic-heading">
+    <h2>Education, Saving &amp; Retirement</h2>
+    <p>Use these tools to compare long-term education costs, earnings assumptions, retirement goals, and employer matching.</p>
+  </div>
+  <div class="calc-grid">
+    <article class="calc-card">
+      <div class="calc-label">Education · Earnings · ROI</div>
+      <h3>College Cost &amp; Return on Investment Calculator</h3>
+      <p>Compare modeled college costs, forgone earnings, future earnings, and return on investment.</p>
+      <div class="best-for"><strong>Best for:</strong> understanding how education cost assumptions relate to future earnings differences.</div>
+      <a href="college-roi.html">Open College ROI Calculator</a>
+    </article>
+
+    <article class="calc-card">
+      <div class="calc-label">Retirement · Employer Match</div>
+      <h3>Retirement Savings &amp; Employer Match Calculator</h3>
+      <p>Estimate annual saving needed and explore how employer matching can help fund a retirement goal.</p>
+      <div class="best-for"><strong>Best for:</strong> retirement targets, annual contributions, match formulas, and contribution rates.</div>
+      <a href="retirement-match.html">Open Retirement Calculator</a>
+    </article>
+  </div>
+</section>
+
+<section id="insurance" class="topic-section">
+  <div class="topic-heading">
+    <h2>Insurance</h2>
+    <p>Use these tools to compare costs and understand how insurance features affect household financial risk.</p>
+  </div>
+  <div class="calc-grid">
+    <article class="calc-card">
+      <div class="calc-label">Health Insurance</div>
+      <h3>Health Insurance Plan Comparison</h3>
+      <p>Compare premiums, deductibles, coinsurance, out-of-pocket limits, and estimated annual cost.</p>
+      <div class="best-for"><strong>Best for:</strong> seeing how plan design changes total estimated cost under different medical-expense assumptions.</div>
+      <a href="health-insurance-comparison.html">Open Health Insurance Calculator</a>
+    </article>
+
+    <article class="calc-card">
+      <div class="calc-label">Homeowners Insurance</div>
+      <h3>Homeowners Insurance &amp; Coinsurance</h3>
+      <p>Explore replacement cost, insurance carried, coverage requirements, deductible, and simplified reimbursement.</p>
+      <div class="best-for"><strong>Best for:</strong> learning how underinsurance can affect a modeled property-loss reimbursement.</div>
+      <a href="homeowners-coinsurance.html">Open Homeowners Calculator</a>
+    </article>
+  </div>
+</section>
+
+<section id="taxes" class="topic-section">
+  <div class="topic-heading">
+    <h2>Taxes</h2>
+    <p>Use the tax estimator to practice how income, deductions, brackets, credits, and withholding interact.</p>
+  </div>
+  <div class="calc-grid">
+    <article class="calc-card">
+      <div class="calc-label">Federal Income Tax</div>
+      <h3>Federal Income Tax Estimator</h3>
+      <p>Estimate federal income tax using selected tax-year rules, filing status, deductions, credits, and withholding.</p>
+      <div class="best-for"><strong>Best for:</strong> learning taxable income, marginal brackets, estimated liability, refund, and balance due.</div>
+      <a href="federal-tax.html">Open Federal Tax Estimator</a>
+    </article>
+  </div>
+</section>
+
+<section class="course-guide">
+  <h2>Using these calculators in PFI 3301</h2>
+  <p>If you are using this site for PFI 3301, the calculators commonly appear in this course sequence:</p>
+  <div class="course-grid">
+    <div><strong>Module 1</strong>Time Value of Money<br>Financial Statements &amp; Ratios</div>
+    <div><strong>Module 2</strong>Credit Card Payoff<br>Borrowing Decision</div>
+    <div><strong>Module 3</strong>College Cost &amp; ROI<br>Retirement Savings &amp; Employer Match</div>
+    <div><strong>Module 4</strong>Health Insurance<br>Homeowners Insurance<br>Federal Tax</div>
+  </div>
+</section>
+
+</main>
+
+<footer class="nav-footer">
+  <div class="nav-footer-inner">
+    <p><strong>Texas Tech University | Applied Personal Finance</strong></p>
+    <p>These calculators are individually developed instructional resources and are not official Texas Tech University products. They are not affiliated with, endorsed by, operated by, or maintained by Texas Tech University.</p>
+  </div>
+</footer>
+
+</body>
+</html>
